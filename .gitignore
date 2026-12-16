@@ -1,0 +1,9 @@
+.venv/
+data/
+checkpoints/
+outputs/
+*.zip
+*.mp4
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

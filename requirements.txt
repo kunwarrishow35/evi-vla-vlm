@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision
+transformers>=4.51.0
+accelerate
+peft
+bitsandbytes
+qwen-vl-utils
+opencv-python
+pydantic>=2.0
+pyyaml
+nltk
+rouge-score
+pycocoevalcap
+scikit-learn
