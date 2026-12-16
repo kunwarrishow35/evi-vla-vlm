@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
+
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import torch
 from PIL import Image
@@ -36,11 +39,21 @@ class SynWTSMultimodalDataset(Dataset):
     def __init__(self, jsonl_path: Path, data_dir: Path) -> None:
         self.data_dir = data_dir
         self.samples: list[dict[str, Any]] = []
+        skipped = 0
         with open(jsonl_path, "r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
-                if line:
-                    self.samples.append(json.loads(line))
+                if not line:
+                    continue
+                sample = json.loads(line)
+                if all((self.data_dir / rel_path).is_file() for rel_path in sample["frames"]):
+                    self.samples.append(sample)
+                else:
+                    skipped += 1
+        if skipped > 0:
+            print(
+                f"[Dataset] Skipped {skipped} samples with missing frame files from {jsonl_path.name}"
+            )
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -257,7 +270,7 @@ def main() -> None:
         gradient_accumulation_steps=8,
         learning_rate=1e-4,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.05,
+        warmup_steps=0.05,
         fp16=True,
         bf16=False,
         gradient_checkpointing=True,
