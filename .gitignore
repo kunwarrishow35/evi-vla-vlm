@@ -4,6 +4,10 @@ checkpoints/
 outputs/
 *.zip
 *.mp4
+*.safetensors
+*.pt
+*.pth
+*.bin
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
