@@ -14,6 +14,7 @@ from typing import Any, Literal
 import cv2
 import torch
 from PIL import Image
+from peft import PeftModel
 from pydantic import ValidationError
 from qwen_vl_utils import process_vision_info
 from transformers import (
@@ -69,8 +70,9 @@ FREE_TEXT_SYSTEM_PROMPT = (
 
 def load_vlm_and_processor(
     config: dict[str, Any],
-) -> tuple[Qwen2_5_VLForConditionalGeneration, AutoProcessor]:
-    """Load Qwen2.5-VL in 4-bit NF4 quantization for 6 GB VRAM GPUs."""
+    adapter_path: str | Path | None = None,
+) -> tuple[Any, AutoProcessor]:
+    """Load Qwen2.5-VL in 4-bit NF4 quantization, optionally with a LoRA adapter."""
     model_cfg = config["model"]
     model_id = model_cfg["model_id"]
 
@@ -88,6 +90,8 @@ def load_vlm_and_processor(
         torch_dtype=torch.bfloat16,
         attn_implementation=model_cfg.get("attn_implementation", "sdpa"),
     )
+    if adapter_path is not None:
+        model = PeftModel.from_pretrained(model, str(adapter_path))
     model.eval()
 
     processor = AutoProcessor.from_pretrained(
@@ -162,13 +166,43 @@ def build_user_prompt(
     )
 
 
-class ZeroShotEvidenceRunner:
-    """Runs zero-shot Qwen2.5-VL inference per camera view with VRAM tracking."""
+SampleStrategy = Literal["first", "one_per_scenario", "one_per_scenario_camera", "all"]
 
-    def __init__(self, config_path: str | Path = "configs/config.yaml") -> None:
+
+def filter_pack_samples(
+    samples: list[dict[str, Any]],
+    strategy: SampleStrategy,
+    max_clips: int,
+) -> list[dict[str, Any]]:
+    """Deterministically select clips from packaged JSONL samples."""
+    if strategy == "first":
+        return samples[:max_clips]
+    if strategy == "all":
+        return samples
+    selected: list[dict[str, Any]] = []
+    seen: set[Any] = set()
+    for s in samples:
+        key = s["scenario_id"] if strategy == "one_per_scenario" else (s["scenario_id"], s["camera_id"])
+        if key not in seen:
+            seen.add(key)
+            selected.append(s)
+    return selected
+
+
+class ZeroShotEvidenceRunner:
+    """Runs zero-shot or LoRA-adapted Qwen2.5-VL inference per camera view."""
+
+    def __init__(
+        self,
+        config_path: str | Path = "configs/config.yaml",
+        adapter_path: str | Path | None = None,
+    ) -> None:
         self.config = load_config(config_path)
+        self.adapter_path = str(adapter_path) if adapter_path else None
         self.parser = SynWTSParser(config_path)
-        self.model, self.processor = load_vlm_and_processor(self.config)
+        self.model, self.processor = load_vlm_and_processor(
+            self.config, adapter_path=self.adapter_path
+        )
         model_cfg = self.config["model"]
         self.max_new_tokens = int(model_cfg.get("max_new_tokens", 512))
         self.resize_wh = (
@@ -334,18 +368,16 @@ class ZeroShotEvidenceRunner:
         data_dir: Path,
         split: Literal["train", "val"] = "val",
         max_clips: int = 5,
+        sample_strategy: SampleStrategy = "first",
     ) -> list[dict[str, Any]]:
-        """Run up to `max_clips` clips from a packaged colab_pack JSONL + JPEG directory."""
+        """Run selected clips from a packaged colab_pack JSONL + JPEG directory."""
         jsonl_path = data_dir / f"{split}.jsonl"
-        results: list[dict[str, Any]] = []
         with open(jsonl_path, "r", encoding="utf-8") as f:
-            for line in f:
-                if len(results) >= max_clips:
-                    break
-                line = line.strip()
-                if not line:
-                    continue
-                sample = json.loads(line)
+            all_samples = [json.loads(line) for line in f if line.strip()]
+        selected_samples = filter_pack_samples(all_samples, sample_strategy, max_clips)
+        total_target = len(selected_samples)
+        results: list[dict[str, Any]] = []
+        for sample in selected_samples:
                 pil_frames = [
                     Image.open(data_dir / rel).convert("RGB") for rel in sample["frames"]
                 ]
@@ -431,7 +463,7 @@ class ZeroShotEvidenceRunner:
                 res["peak_vram_gb"] = round(peak_vram_gb, 3)
                 results.append(res)
                 print(
-                    f"[{mode}] {len(results)}/{max_clips} | {incident_id} | "
+                    f"[{mode}] {len(results)}/{total_target} | {incident_id} | "
                     f"{view}/{camera_id} | {res['latency_sec']:.2f}s | "
                     f"VRAM={res['peak_vram_gb']:.2f} GB"
                     + (f" | valid={res['valid']} (attempts={res['attempts']})" if mode == "json" else "")
@@ -503,29 +535,54 @@ def main() -> None:
         help="Optional packaged colab_pack directory (uses val.jsonl + frames/ instead of raw MP4s)",
     )
     arg_parser.add_argument(
+        "--adapter_path",
+        type=str,
+        default=None,
+        help="Optional LoRA adapter directory (e.g. checkpoints/checkpoint-267)",
+    )
+    arg_parser.add_argument(
+        "--sample_strategy",
+        type=str,
+        default="first",
+        choices=["first", "one_per_scenario", "one_per_scenario_camera", "all"],
+        help="Clip sampling strategy on packaged datasets",
+    )
+    arg_parser.add_argument(
         "--output_dir",
         type=str,
         default="outputs/zeroshot_sanity",
         help="Directory to save output JSON",
     )
+    arg_parser.add_argument(
+        "--output_path",
+        type=str,
+        default=None,
+        help="Optional explicit output JSON file path (overrides --output_dir auto-naming)",
+    )
     args = arg_parser.parse_args()
 
-    runner = ZeroShotEvidenceRunner(args.config)
+    runner = ZeroShotEvidenceRunner(args.config, adapter_path=args.adapter_path)
     if args.data_dir:
         results = runner.run_clips_from_pack(
             mode=args.mode,
             data_dir=Path(args.data_dir),
             split=args.split,
             max_clips=args.max_clips,
+            sample_strategy=args.sample_strategy,
         )
     else:
         results = runner.run_clips_from_split(
             mode=args.mode, split=args.split, max_clips=args.max_clips
         )
 
-    out_dir = Path(args.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"zeroshot_{args.split}_{args.mode}.json"
+    if args.output_path:
+        out_path = Path(args.output_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        out_dir = Path(args.output_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        tag = Path(args.adapter_path).name if args.adapter_path else "zeroshot"
+        out_path = out_dir / f"{tag}_{args.split}_{args.mode}.json"
 
     peak_vram = max((r["peak_vram_gb"] for r in results), default=0.0)
     avg_latency = (
@@ -534,6 +591,9 @@ def main() -> None:
     summary = {
         "split": args.split,
         "mode": args.mode,
+        "model_id": runner.config["model"]["model_id"],
+        "adapter_path": args.adapter_path,
+        "sample_strategy": args.sample_strategy,
         "num_clips": len(results),
         "avg_latency_sec": round(avg_latency, 3),
         "max_peak_vram_gb": round(peak_vram, 3),
