@@ -215,6 +215,12 @@ def main() -> None:
     arg_parser.add_argument("--config", type=str, default="configs/config.yaml")
     arg_parser.add_argument("--data_dir", type=str, default="data/colab_pack")
     arg_parser.add_argument(
+        "--train_jsonl",
+        type=str,
+        default=None,
+        help="Optional explicit train JSONL path (defaults to config paths.train_jsonl or <data_dir>/train.jsonl)",
+    )
+    arg_parser.add_argument(
         "--output_dir", type=str, default="checkpoints/qwen25vl_synwts_lora"
     )
     arg_parser.add_argument(
@@ -238,9 +244,18 @@ def main() -> None:
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    train_dataset = SynWTSMultimodalDataset(data_dir / "train.jsonl", data_dir)
-    val_dataset = SynWTSMultimodalDataset(data_dir / "val.jsonl", data_dir)
-    print(f"Loaded train={len(train_dataset)}, val={len(val_dataset)} samples from {data_dir}")
+    train_jsonl_path = Path(
+        args.train_jsonl
+        or cfg.get("paths", {}).get("train_jsonl")
+        or (data_dir / "train.jsonl")
+    )
+    val_jsonl_path = Path(
+        cfg.get("paths", {}).get("val_jsonl")
+        or (data_dir / "val.jsonl")
+    )
+    train_dataset = SynWTSMultimodalDataset(train_jsonl_path, data_dir)
+    val_dataset = SynWTSMultimodalDataset(val_jsonl_path, data_dir)
+    print(f"Loaded train={len(train_dataset)} ({train_jsonl_path.name}), val={len(val_dataset)} ({val_jsonl_path.name}) from {data_dir}")
 
     model, processor = load_qlora_model_and_processor(cfg)
     collator = Qwen25VLDataCollator(processor)
@@ -262,23 +277,29 @@ def main() -> None:
         print(f"[DRY RUN] Loss={loss.item():.4f} | Peak VRAM={peak_vram:.3f} GB")
         return
 
+    train_cfg = cfg.get("training", {})
+    load_best = bool(train_cfg.get("load_best_model_at_end", False))
     training_args = TrainingArguments(
         output_dir=str(output_dir),
-        num_train_epochs=3,
-        per_device_train_batch_size=1,
-        per_device_eval_batch_size=1,
-        gradient_accumulation_steps=8,
-        learning_rate=1e-4,
-        lr_scheduler_type="cosine",
-        warmup_steps=0.05,
+        num_train_epochs=int(train_cfg.get("num_train_epochs", 3)),
+        per_device_train_batch_size=int(train_cfg.get("per_device_train_batch_size", 1)),
+        per_device_eval_batch_size=int(train_cfg.get("per_device_eval_batch_size", 1)),
+        gradient_accumulation_steps=int(train_cfg.get("gradient_accumulation_steps", 8)),
+        learning_rate=float(train_cfg.get("learning_rate", 1e-4)),
+        weight_decay=float(train_cfg.get("weight_decay", 0.0)),
+        lr_scheduler_type=str(train_cfg.get("lr_scheduler_type", "cosine")),
+        warmup_steps=float(train_cfg.get("warmup_steps", 0.05)),
         fp16=True,
         bf16=False,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
-        logging_steps=10,
-        save_strategy="epoch",
-        eval_strategy="epoch",
-        save_total_limit=3,
+        logging_steps=int(train_cfg.get("logging_steps", 10)),
+        save_strategy=str(train_cfg.get("save_strategy", "epoch")),
+        eval_strategy=str(train_cfg.get("eval_strategy", "epoch")),
+        save_total_limit=int(train_cfg.get("save_total_limit", 3)),
+        load_best_model_at_end=load_best,
+        metric_for_best_model=train_cfg.get("metric_for_best_model") if load_best else None,
+        greater_is_better=train_cfg.get("greater_is_better") if load_best else None,
         remove_unused_columns=False,
         dataloader_pin_memory=False,
         report_to="none",

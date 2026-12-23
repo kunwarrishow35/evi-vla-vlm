@@ -1,0 +1,69 @@
+# EVI-VLA v2 Regularized QLoRA Config (Balanced Training Set)
+
+model:
+  model_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+  torch_dtype: "bfloat16"
+  load_in_4bit: true
+  attn_implementation: "sdpa"
+  max_new_tokens: 512
+  resize_width: 448
+  resize_height: 252
+  min_pixels: 100352   # 128 * 28 * 28
+  max_pixels: 200704   # 256 * 28 * 28
+
+paths:
+  dataset_root: "data/synwts/data"
+  videos_dir: "data/synwts/data/videos"
+  annotations_dir: "data/synwts/data/annotations"
+  output_dir: "outputs"
+  cache_dir: "outputs/cache"
+  train_jsonl: "data/colab_pack/train_v2_balanced.jsonl"
+  val_jsonl: "data/colab_pack/val.jsonl"
+
+data:
+  frames_per_phase: 8
+  views:
+    - "overhead_view"
+    - "vehicle_view"
+  phase_order:
+    - "pre_recognition"
+    - "recognition"
+    - "judgment"
+    - "action"
+    - "avoidance"
+  split_strategy: "scenario"
+  val_ratio: 0.15
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.1
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  num_train_epochs: 2
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  lr_scheduler_type: "cosine"
+  warmup_steps: 0.08
+  logging_steps: 10
+  save_strategy: "epoch"
+  eval_strategy: "epoch"
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+
+seed: 42
