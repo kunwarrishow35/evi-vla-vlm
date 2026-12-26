@@ -1,0 +1,934 @@
+{
+  "split": "val",
+  "mode": "json",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "adapter_path": "/content/drive/MyDrive/evi_vla_checkpoints_final/evi_vla_v2_balanced_checkpoints/checkpoint-205",
+  "sample_strategy": "all",
+  "num_clips": 25,
+  "avg_latency_sec": 33.763,
+  "max_peak_vram_gb": 2.591,
+  "results": [
+    {
+      "incident_id": "20230929_65_SN4_T1_phase_0",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 0 (0.00s-1.00s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.218,
+      "peak_vram_gb": 2.589
+    },
+    {
+      "incident_id": "20230707_23_SN10_T1_phase_0",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230707_23_SN10_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 1.08,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 0 (0.00s-1.08s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 20.62,
+      "peak_vram_gb": 2.588
+    },
+    {
+      "incident_id": "20230929_12_CN38_T1_phase_2",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "phase_name": "phase_2",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230929_12_CN38_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 2.0,
+        "t_end": 3.164,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during phase 2 (2.00s-3.16s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.079,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230922_19_CN13_T1_phase_4",
+      "camera_id": "192.168.0.12_4",
+      "view": "overhead_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230922_19_CN13_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_4",
+        "t_start": 8.432,
+        "t_end": 11.784,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_4 during phase 4 (8.43s-11.78s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 24.309,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20231006_22_SN14_T1_phase_4",
+      "camera_id": "192.168.0.14_1",
+      "view": "overhead_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20231006_22_SN14_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.14_1",
+        "t_start": 7.893,
+        "t_end": 10.59,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was slowly moving in front of the vehicle, with his direction of travel being perpendicular to it. The pedestrian was dressed in a black T-shirt and slacks, and he had a height of approximately 170 cm. The weather was clear, but the brightness was dim. The road surface conditions were dry, and the road was level with asphalt. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, but the brightness is dim. The road surface conditions are dry, and the road is level with asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              214.3,
+              37.8,
+              10.3,
+              14.2
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              214.3,
+              37.8,
+              14.2,
+              10.3
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 62.914,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230728_28_SN20_T1_phase_2",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "phase_name": "phase_2",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230728_28_SN20_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 7.58,
+        "t_end": 8.934,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_2 during phase 2 (7.58s-8.93s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.467,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230728_60_SY11_T1_phase_0",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230728_60_SY11_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 0.0,
+        "t_end": 2.066,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_2 during phase 0 (0.00s-2.07s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.832,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230707_29_CN26_T1_phase_0",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230707_29_CN26_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 0.0,
+        "t_end": 1.159,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during phase 0 (0.00s-1.16s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.807,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230922_44_CN4_T2_phase_4",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230922_44_CN4_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 8.789,
+        "t_end": 10.614,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 4 (8.79s-10.61s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 20.439,
+      "peak_vram_gb": 2.588
+    },
+    {
+      "incident_id": "20230707_29_CN26_T1_phase_4",
+      "camera_id": "192.168.0.12_3",
+      "view": "overhead_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230707_29_CN26_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_3",
+        "t_start": 7.052,
+        "t_end": 11.082,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_3 during phase 4 (7.05s-11.08s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 24.239,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230707_18_CY23_T1_phase_4",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230707_18_CY23_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 5.771,
+        "t_end": 10.395,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was slowly moving in front of the vehicle, with his direction of travel being perpendicular to it. The pedestrian was dressed in a black T-shirt and slacks, and he had a height of approximately 170 cm. The weather was clear, but the brightness was dim. The road surface conditions were dry, and the road was level with asphalt as the surface type. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, but the brightness is dim. The road surface conditions are dry, and the road is level with asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              55.0,
+              52.8,
+              5.0,
+              15.0
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              148.0,
+              54.0,
+              57.0,
+              21.0
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 62.752,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20231006_22_SN14_T1_phase_3",
+      "camera_id": "192.168.0.13_1",
+      "view": "overhead_view",
+      "phase_name": "phase_3",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20231006_22_SN14_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_1",
+        "t_start": 3.265,
+        "t_end": 7.929,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was positioned directly in front of the vehicle at a close distance. The pedestrian's visual status suggested that he was closely watching the vehicle. The environment conditions were bright with dry road surface conditions. The road was level and made of asphalt. There were two-way traffic lanes on the road. The vehicle is positioned behind and to the right of the pedestrian. It is relatively close to the pedestrian and has a clear field of view of the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear and the brightness is bright. The road surface conditions are dry and the road is level. The road is classified as a residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              132.8,
+              54.8,
+              10.3,
+              25.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              127.3,
+              34.8,
+              72.3,
+              28.0
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 59.67,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230707_18_CY23_T1_phase_0",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230707_18_CY23_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 1.403,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 0 (0.00s-1.40s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 20.442,
+      "peak_vram_gb": 2.588
+    },
+    {
+      "incident_id": "20230728_27_CN34_T1_phase_0",
+      "camera_id": "192.168.0.17_1",
+      "view": "overhead_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230728_27_CN34_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_1",
+        "t_start": 0.0,
+        "t_end": 3.399,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.17_1 during phase 0 (0.00s-3.39s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 24.368,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230922_24_CN31_T1_phase_2",
+      "camera_id": "192.168.0.17_2",
+      "view": "overhead_view",
+      "phase_name": "phase_2",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230922_24_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_2",
+        "t_start": 3.338,
+        "t_end": 5.237,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.17_2 during phase 2 (3.34s-5.24s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.706,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230929_54_SN38_T1_phase_4",
+      "camera_id": "192.168.0.13_4",
+      "view": "overhead_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230929_54_SN38_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_4",
+        "t_start": 7.884,
+        "t_end": 12.42,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road intersection. His body was oriented perpendicular to the vehicle and to the right. He closely watched the vehicle, noticing its presence. The pedestrian's line of sight was focused in front, in the direction of travel. He appeared to be closely watching his surroundings. The pedestrian was dressed in a black T-shirt and slacks, with a height of approximately 170 cm. The weather was clear, with bright lighting conditions. The road surface was dry and level, made of asphalt. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, with bright brightness. The road surface conditions are dry and level, with asphalt as the road surface type. The traffic volume is light on this residential road, which has two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              163.8,
+              23.3,
+              5.3,
+              14.7
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              142.8,
+              24.3,
+              57.4,
+              23.1
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 61.886,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20231006_22_SN14_T1_phase_4",
+      "camera_id": "192.168.0.13_1",
+      "view": "overhead_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20231006_22_SN14_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_1",
+        "t_start": 7.893,
+        "t_end": 10.59,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was positioned directly in front of the vehicle at a close distance. The pedestrian's visual status suggested that he was closely watching the vehicle. The environment conditions were bright with dry road surface conditions. The road was level and made of asphalt. There were two-way traffic lanes on the road. The vehicle is positioned behind and to the right of the pedestrian. It is relatively close to the pedestrian and has a clear field of view of the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear and the brightness is bright. The road surface conditions are dry and the road is level. The road is classified as a residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              132.8,
+              53.6,
+              10.3,
+              28.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              18.7,
+              52.8,
+              59.3,
+              28.3
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 58.636,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230714_44_CY8_T1_phase_3",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "phase_name": "phase_3",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230714_44_CY8_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 5.037,
+        "t_end": 7.197,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road intersection. His body was oriented perpendicular to the vehicle and to the right. He closely watched the vehicle, noticing its presence. The pedestrian's line of sight was focused in front, in the direction of travel. He appeared to be closely watching his surroundings. The pedestrian was dressed in a black T-shirt and slacks, with a height of approximately 170 cm. The weather was clear, with bright lighting conditions. The road surface was dry and level, made of asphalt. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, with bright brightness. The road surface conditions are dry and level, with asphalt as the road surface type. The traffic volume is light on this residential road, which has two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              357.6,
+              71.3,
+              10.3,
+              27.1
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              223.7,
+              184.3,
+              109.0,
+              43.3
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 60.388,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230929_54_SN38_T1_phase_0",
+      "camera_id": "192.168.0.13_4",
+      "view": "overhead_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230929_54_SN38_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_4",
+        "t_start": 0.0,
+        "t_end": 1.008,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.13_4 during phase 0 (0.00s-1.01s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 24.029,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230922_14_CN7_T1_phase_0",
+      "camera_id": "192.168.0.12_3",
+      "view": "overhead_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230922_14_CN7_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_3",
+        "t_start": 0.0,
+        "t_end": 1.514,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_3 during phase 0 (0.00s-1.51s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.866,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230728_18_CN31_T1_phase_2",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "phase_name": "phase_2",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230728_18_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 1.965,
+        "t_end": 3.035,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during phase 2 (1.97s-3.04s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.578,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20231006_27_SN19_T2_phase_4",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20231006_27_SN19_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 8.89,
+        "t_end": 11.356,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was slowly moving in front of the vehicle, with his direction of travel being perpendicular to it. The pedestrian was dressed in a black T-shirt and slacks, and he had a height of approximately 170 cm. The weather was clear, but the brightness was dim. The road surface conditions were dry, and the road was level with asphalt as the surface type. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, but the brightness is dim. The road surface conditions are dry, and the road is level with asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              151.8,
+              41.9,
+              5.3,
+              14.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              121.7,
+              50.1,
+              43.2,
+              19.1
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 64.699,
+      "peak_vram_gb": 2.591
+    },
+    {
+      "incident_id": "20230707_18_CY23_T1_phase_4",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "phase_name": "phase_4",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230707_18_CY23_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 5.771,
+        "t_end": 10.395,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 4 (5.77s-10.40s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 21.126,
+      "peak_vram_gb": 2.588
+    },
+    {
+      "incident_id": "20230929_52_SN22_T1_phase_3",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "phase_name": "phase_3",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230929_52_SN22_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 2.809,
+        "t_end": 7.307,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 3 (2.81s-7.31s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 21.087,
+      "peak_vram_gb": 2.588
+    },
+    {
+      "incident_id": "20230929_65_SN4_T1_phase_0",
+      "camera_id": "192.168.0.14_1",
+      "view": "overhead_view",
+      "phase_name": "phase_0",
+      "mode": "json",
+      "attempts": 1,
+      "valid": true,
+      "error": null,
+      "record": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.14_1",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.14_1 during phase 0 (0.00s-1.00s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "raw_output": null,
+      "latency_sec": 23.927,
+      "peak_vram_gb": 2.591
+    }
+  ]
+}

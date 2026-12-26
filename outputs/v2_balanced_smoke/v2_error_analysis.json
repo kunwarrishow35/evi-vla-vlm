@@ -1,0 +1,1925 @@
+{
+  "num_success_sampled": 11,
+  "num_failure_sampled": 20,
+  "total_success": 11,
+  "total_failure": 39,
+  "success_examples": [
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230929_12_CN38_T1_phase_2",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230929_12_CN38_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 2.0,
+        "t_end": 3.164,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during judgment (2.00s-3.16s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_12_CN38_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 2.0,
+        "t_end": 3.164,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during phase 2 (2.00s-3.16s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230922_44_CN4_T2_phase_4",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230922_44_CN4_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 8.789,
+        "t_end": 10.614,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during avoidance (8.79s-10.61s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230922_44_CN4_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 8.789,
+        "t_end": 10.614,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 4 (8.79s-10.61s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20231006_22_SN14_T1_phase_3",
+      "camera_id": "192.168.0.13_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20231006_22_SN14_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_1",
+        "t_start": 3.265,
+        "t_end": 7.929,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s with a height of 170 cm, was spotted on a clear day at a dimly lit intersection on a residential road. He was dressed in a black Longsleeve shirt and black slacks. With his body positioned perpendicular to the vehicle and to the left, he stood diagonally to the right in front of the vehicle. Despite being unaware of the vehicle's presence, his line of sight was focused in front, in the direction of travel. Closely watching his surroundings, he seemed to be going straight ahead at a slightly higher speed. The environment conditions reflected a dry asphalt road with a light traffic volume, including a two-way traffic configuration. The road form consisted of an intersection with a signal. Overall, the pedestrian's presence and actions indicated a potential interaction with the vehicle in a relatively far distance. The vehicle is positioned diagonally to the left in front of the pedestrian, and it is far away from them. The vehicle's field of view allows it to see the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. In the environment, there is a male pedestrian in his 30s who stands at a height of 170 cm. He is wearing a black Longsleeve shirt and black slacks. The weather is clear, but the brightness is dim. The road surface conditions are dry, and the road is level. The road is an asphalt residential road with two-way traffic. The traffic volume is light in this area. This is the factual description of the event for the vehicle and the surrounding environment.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              158.0,
+              35.0,
+              53.9,
+              25.0
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20231006_22_SN14_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_1",
+        "t_start": 3.265,
+        "t_end": 7.929,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was positioned directly in front of the vehicle at a close distance. The pedestrian's visual status suggested that he was closely watching the vehicle. The environment conditions were bright with dry road surface conditions. The road was level and made of asphalt. There were two-way traffic lanes on the road. The vehicle is positioned behind and to the right of the pedestrian. It is relatively close to the pedestrian and has a clear field of view of the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear and the brightness is bright. The road surface conditions are dry and the road is level. The road is classified as a residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              132.8,
+              54.8,
+              10.3,
+              25.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              127.3,
+              34.8,
+              72.3,
+              28.0
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230922_24_CN31_T1_phase_2",
+      "camera_id": "192.168.0.17_2",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230922_24_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_2",
+        "t_start": 3.338,
+        "t_end": 5.237,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Pedestrian is not visible in overhead camera 192.168.0.17_2 during judgment; insufficient visual evidence to confirm conflict.",
+        "stance": "not_visible",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              420.7,
+              67.7,
+              27.1,
+              19.4
+            ]
+          }
+        ],
+        "confidence": 0.35,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.75
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230922_24_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_2",
+        "t_start": 3.338,
+        "t_end": 5.237,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.17_2 during phase 2 (3.34s-5.24s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230714_44_CY8_T1_phase_3",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230714_44_CY8_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 5.037,
+        "t_end": 7.197,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 20s, stood diagonally to the left in front of the vehicle on a residential road. He wore a black T-shirt and gray slacks and had a height of 170 cm. The weather was clear with dim brightness, and the road surface was dry and level. The pedestrian's body was oriented in the opposite direction to the vehicle, indicating his intention to cross. He noticed the vehicle and had a line of sight focused on his crossing destination. With the traffic volume being usual and the road having two-way traffic, the pedestrian moved slowly, preparing to cross immediately in front of or behind the moving vehicle. The road surface was made of asphalt. Despite the absence of these amenities, the pedestrian remained aware of the vehicle's presence and proceeded cautiously, aiming to complete his crossing action. The vehicle, positioned diagonally to the left in front of the pedestrian, is in close proximity to them. The pedestrian is visible within the vehicle's field of view. The vehicle is currently turning right at a speed of 15 km/h. As for the environmental conditions, the pedestrian is a male in his 20s with a height of 170 cm. He is wearing a black T-shirt and gray slacks. The weather is clear, with dim brightness. The road surface is dry and level, made of asphalt. The traffic volume is usual on the two-way residential road. This comprehensive description captures the current state of the vehicle and the environment in which the event is taking place, providing a clear and concise snapshot of the situation.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              241.7,
+              67.7,
+              7.2,
+              15.4
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              1.2,
+              82.8,
+              292.1,
+              130.4
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230714_44_CY8_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 5.037,
+        "t_end": 7.197,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road intersection. His body was oriented perpendicular to the vehicle and to the right. He closely watched the vehicle, noticing its presence. The pedestrian's line of sight was focused in front, in the direction of travel. He appeared to be closely watching his surroundings. The pedestrian was dressed in a black T-shirt and slacks, with a height of approximately 170 cm. The weather was clear, with bright lighting conditions. The road surface was dry and level, made of asphalt. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, with bright brightness. The road surface conditions are dry and level, with asphalt as the road surface type. The traffic volume is light on this residential road, which has two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              357.6,
+              71.3,
+              10.3,
+              27.1
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              223.7,
+              184.3,
+              109.0,
+              43.3
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230728_18_CN31_T1_phase_2",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230728_18_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 1.965,
+        "t_end": 3.035,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during judgment (1.97s-3.04s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230728_18_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 1.965,
+        "t_end": 3.035,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during phase 2 (1.97s-3.04s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep2",
+      "incident_id": "20230929_12_CN38_T1_phase_2",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230929_12_CN38_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 2.0,
+        "t_end": 3.164,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during judgment (2.00s-3.16s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_12_CN38_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 2.0,
+        "t_end": 3.164,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Pedestrian is not visible in overhead camera 192.168.0.11_1 during phase 2; insufficient visual evidence to confirm conflict.",
+        "stance": "not_visible",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              347.9,
+              11.6,
+              10.3,
+              13.8
+            ]
+          }
+        ],
+        "confidence": 0.35,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.75
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep2",
+      "incident_id": "20230922_44_CN4_T2_phase_4",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230922_44_CN4_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 8.789,
+        "t_end": 10.614,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during avoidance (8.79s-10.61s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230922_44_CN4_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 8.789,
+        "t_end": 10.614,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 4 (9.00s-10.61s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep2",
+      "incident_id": "20230922_24_CN31_T1_phase_2",
+      "camera_id": "192.168.0.17_2",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230922_24_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_2",
+        "t_start": 3.338,
+        "t_end": 5.237,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Pedestrian is not visible in overhead camera 192.168.0.17_2 during judgment; insufficient visual evidence to confirm conflict.",
+        "stance": "not_visible",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              420.7,
+              67.7,
+              27.1,
+              19.4
+            ]
+          }
+        ],
+        "confidence": 0.35,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.75
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230922_24_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_2",
+        "t_start": 3.338,
+        "t_end": 5.237,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Pedestrian is not visible in overhead camera 192.168.0.17_2 during phase 2; insufficient visual evidence to confirm conflict.",
+        "stance": "not_visible",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              422.3,
+              66.3,
+              16.7,
+              13.1
+            ]
+          }
+        ],
+        "confidence": 0.35,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.75
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep2",
+      "incident_id": "20230714_44_CY8_T1_phase_3",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230714_44_CY8_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 5.037,
+        "t_end": 7.197,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 20s, stood diagonally to the left in front of the vehicle on a residential road. He wore a black T-shirt and gray slacks and had a height of 170 cm. The weather was clear with dim brightness, and the road surface was dry and level. The pedestrian's body was oriented in the opposite direction to the vehicle, indicating his intention to cross. He noticed the vehicle and had a line of sight focused on his crossing destination. With the traffic volume being usual and the road having two-way traffic, the pedestrian moved slowly, preparing to cross immediately in front of or behind the moving vehicle. The road surface was made of asphalt. Despite the absence of these amenities, the pedestrian remained aware of the vehicle's presence and proceeded cautiously, aiming to complete his crossing action. The vehicle, positioned diagonally to the left in front of the pedestrian, is in close proximity to them. The pedestrian is visible within the vehicle's field of view. The vehicle is currently turning right at a speed of 15 km/h. As for the environmental conditions, the pedestrian is a male in his 20s with a height of 170 cm. He is wearing a black T-shirt and gray slacks. The weather is clear, with dim brightness. The road surface is dry and level, made of asphalt. The traffic volume is usual on the two-way residential road. This comprehensive description captures the current state of the vehicle and the environment in which the event is taking place, providing a clear and concise snapshot of the situation.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              241.7,
+              67.7,
+              7.2,
+              15.4
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              1.2,
+              82.8,
+              292.1,
+              130.4
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230714_44_CY8_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 5.037,
+        "t_end": 7.197,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road. His body was perpendicular to the vehicle and to the right. He closely watched the vehicle as he slowly looked around. Wearing a black T-shirt and slacks, he stood at a close distance from the vehicle. The weather was clear with bright brightness, and the road surface was dry and level. The road had two-way traffic with light volume. The pedestrian's general action was going straight ahead, and he appeared to be in a car lane. The vehicle is positioned diagonally to the right in front of the pedestrian. It is relatively close to the pedestrian and has a clear view of them. The vehicle is about to start moving but is currently stationary with a speed of 0 km/h. The environment conditions indicate that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear and the brightness is bright. The road surface is dry and level, made of asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              357.6,
+              73.3,
+              10.1,
+              31.1
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              223.7,
+              101.3,
+              101.3,
+              43.9
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    },
+    {
+      "run": "v2_ep2",
+      "incident_id": "20230728_18_CN31_T1_phase_2",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230728_18_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 1.965,
+        "t_end": 3.035,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during judgment (1.97s-3.04s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230728_18_CN31_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 1.965,
+        "t_end": 3.035,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Pedestrian is not visible in overhead camera 192.168.0.11_1 during phase 2; insufficient visual evidence to confirm conflict.",
+        "stance": "not_visible",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              240.1,
+              22.9,
+              13.1,
+              8.3
+            ]
+          }
+        ],
+        "confidence": 0.35,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.75
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      }
+    }
+  ],
+  "failure_examples": [
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230929_65_SN4_T1_phase_0",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "no_incident",
+        "observation": "The pedestrian, a male in his 20s, stood still on a cloudy day, unaware of the vehicle approaching diagonally to the right, in front of him. His body was oriented perpendicular to the vehicle, and he closely watched the surroundings. With his line of sight focused in front, in the direction of travel, he seemed to be engrossed in something. Wearing a black T-shirt and black slacks, he stood near the vehicle, on a dry asphalt road with a light traffic volume. Darkness prevailing due to the cloudy weather kept the brightness low. Despite the unawareness of the approaching vehicle, the pedestrian's actions remained unchanged as he continued to stand still. The vehicle is positioned behind and to the right of the pedestrian. It is near to the pedestrian and its field of view does not allow it to see the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. The environment conditions indicate that the pedestrian is a male in his 20s with a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is cloudy and the brightness is dark. The road surface is dry and level, made of asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "contradicts",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              291.9,
+              56.2,
+              17.3,
+              72.8
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 0 (0.00s-1.00s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230707_23_SN10_T1_phase_0",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230707_23_SN10_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 1.08,
+        "incident_type": "no_incident",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during pre_recognition (0.00s-1.08s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230707_23_SN10_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 1.08,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 0 (0.00s-1.08s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230922_19_CN13_T1_phase_4",
+      "camera_id": "192.168.0.12_4",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230922_19_CN13_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_4",
+        "t_start": 8.432,
+        "t_end": 11.784,
+        "incident_type": "collision",
+        "observation": "A male pedestrian in his 30s, approximately 170 cm tall, wearing a black T-shirt and gray slacks, found himself in close proximity to a vehicle while standing directly in front of it. He was facing perpendicular to the vehicle and to the right. The pedestrian seemed to be crossing the road diagonally, as he was unaware of the vehicle. His line of sight indicated that he was focused on reaching his destination safely. Despite closely watching his surroundings, the pedestrian was moving slowly, thus increasing the risk of a collision. The weather was clear with bright lighting, and the road conditions were dry. The incident took place on a residential road at an intersection with traffic signals. The road had two-way traffic and was made of asphalt. The pedestrian's actions, together with the environmental conditions, created a potentially dangerous situation at the intersection. The vehicle was moving on a residential road when it approached an intersection with a traffic signal. As it neared the intersection, the driver noticed a male pedestrian on the right side of the vehicle. The pedestrian was wearing a black T-shirt and gray slacks, and he appeared to be in his 30s with a height of 170 cm. The weather was clear, with bright visibility, and the road conditions were dry. The vehicle had a clear view of the pedestrian and was driving at a speed of 0 km/h. However, despite the vehicle being close to the pedestrian, a collision occurred between them. The road surface was made of asphalt and was level.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              88.0,
+              49.0,
+              4.2,
+              20.8
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              82.4,
+              47.1,
+              28.9,
+              19.6
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230922_19_CN13_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_4",
+        "t_start": 8.432,
+        "t_end": 11.784,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_4 during phase 4 (8.43s-11.78s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=collision, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20231006_22_SN14_T1_phase_4",
+      "camera_id": "192.168.0.14_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20231006_22_SN14_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.14_1",
+        "t_start": 7.893,
+        "t_end": 10.59,
+        "incident_type": "near_miss",
+        "observation": "The pedestrian, a male in his 30s, stood perpendicular to the vehicle and to the left. He was positioned directly in front of the vehicle, at a close relative distance. His line of sight was focused on the vehicle itself. Closely watching, he was aware of the vehicle and noticed its presence. The pedestrian's speed was slow as he moved in front of the vehicle. In terms of their environment, the weather was clear with dim brightness. The road surface conditions were dry and level, with asphalt as the road surface type. The traffic volume was light on this residential road with two-way traffic. The road form was an intersection with a signal. The vehicle is situated on the left side of a pedestrian and is in close proximity to them. The pedestrian is visible in the vehicle's field of view. The vehicle took evasive action by applying emergency braking, resulting in its speed being reduced to 0 km/h. The environment conditions include a male pedestrian in his 30s, with a height of 170 cm. He is wearing a black Longsleeve shirt and black slacks. The weather is clear with dim brightness, and the road surface is dry. The road is a residential road with two-way traffic and has an intersection with a signal.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              211.6,
+              30.8,
+              3.7,
+              15.6
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              213.0,
+              35.9,
+              32.0,
+              14.0
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20231006_22_SN14_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.14_1",
+        "t_start": 7.893,
+        "t_end": 10.59,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was slowly moving in front of the vehicle, with his direction of travel being perpendicular to it. The pedestrian was dressed in a black T-shirt and slacks, and he had a height of approximately 170 cm. The weather was clear, but the brightness was dim. The road surface conditions were dry, and the road was level with asphalt. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, but the brightness is dim. The road surface conditions are dry, and the road is level with asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              214.3,
+              37.8,
+              10.3,
+              14.2
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              214.3,
+              37.8,
+              14.2,
+              10.3
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=near_miss, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230728_28_SN20_T1_phase_2",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230728_28_SN20_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 7.58,
+        "t_end": 8.934,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s wearing a black Longsleeve shirt and slacks, was standing diagonally to the right and in front of the vehicle. His body was positioned at a perpendicular angle to the vehicle, indicating his intention to cross the road. He closely watched his surroundings and seemed unaware of the vehicle. The pedestrian's line of sight was in front as he stood near the vehicle. Despite the pedestrian's slightly higher speed, he remained in front of the vehicle, oblivious to its presence. The environment conditions were bright and clear, with dry road surfaces. The pedestrian's visual status and awareness of the vehicle were primary factors in gauging the safety of his intended crossing. The vehicle, positioned diagonally to the left in front of the pedestrian, is near in relative distance. The pedestrian is visible in the vehicle's field of view. The vehicle is going straight ahead at a speed of 5 km/h. As for the environmental conditions, the pedestrian is a male in his 30s, with a height of 170 cm. He is wearing a black Longsleeve shirt on his upper body and black slacks on his lower body. The brightness of the surroundings is bright, and the weather is clear. The road surface conditions are dry.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              48.5,
+              48.8,
+              4.0,
+              13.8
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              62.8,
+              40.4,
+              12.1,
+              10.5
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230728_28_SN20_T1_phase_2",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 7.58,
+        "t_end": 8.934,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_2 during phase 2 (7.58s-8.93s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230728_60_SY11_T1_phase_0",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230728_60_SY11_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 0.0,
+        "t_end": 2.066,
+        "incident_type": "no_incident",
+        "observation": "The pedestrian, a male in his 30s, stands diagonally to the right in front of the vehicle on a residential road. He is wearing a black T-shirt and beige slacks, with a black hat on his head. The weather is clear, although it is dark outside. The road surface is dry and level, made of asphalt. The pedestrian's body is oriented diagonally to the left, opposite to the vehicle's direction. His line of sight is in front, following the direction of travel. He is slowly looking around, unaware of the vehicle's presence. The pedestrian is going straight ahead, traveling in a car lane at a slow speed. Overall, the pedestrian is in a relatively far distance from the vehicle. The vehicle is positioned diagonally to the left in front of the pedestrian, and it is far from the pedestrian. The pedestrian is visible within the vehicle's field of view. The vehicle is proceeding straight ahead at a speed of 10 km/h. The environment conditions indicate that the pedestrian is a male in his 30s with a height of 170 cm. He is wearing a black hat, black T-shirt, and beige slacks. The weather is clear, but the brightness is dark. The road surface conditions are dry, level, and made of asphalt. The traffic volume is usual. The event takes place on a residential road with two-way traffic.",
+        "stance": "contradicts",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              35.9,
+              91.7,
+              11.9,
+              40.8
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              49.7,
+              37.6,
+              8.4,
+              7.0
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230728_60_SY11_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 0.0,
+        "t_end": 2.066,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_2 during phase 0 (0.00s-2.07s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230707_29_CN26_T1_phase_0",
+      "camera_id": "192.168.0.11_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230707_29_CN26_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 0.0,
+        "t_end": 1.159,
+        "incident_type": "no_incident",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during pre_recognition (0.00s-1.16s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230707_29_CN26_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.11_1",
+        "t_start": 0.0,
+        "t_end": 1.159,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.11_1 during phase 0 (0.00s-1.16s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230707_29_CN26_T1_phase_4",
+      "camera_id": "192.168.0.12_3",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230707_29_CN26_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_3",
+        "t_start": 7.052,
+        "t_end": 11.082,
+        "incident_type": "collision",
+        "observation": "The pedestrian, a male in his 20s with a height of 170 cm, was dressed in a black jacket and blue slacks. It was cloudy and dark outside, but the road surface was dry. He was walking on a residential road with two-way traffic and noticed a vehicle approaching directly in front of him. The pedestrian's body was oriented in the opposite direction to the vehicle, and he had a close distance to it. As the pedestrian continued walking, he crossed the road diagonally at a slightly higher speed than usual. The pedestrian's line of sight remained fixed on the vehicle, and his direction of travel was to the right. Suddenly, an unknown event occurred, causing the pedestrian to be thrown back. In this situation, the pedestrian's actions were influenced by his orientation, position, distance, line of sight, direction of travel, and awareness of the vehicle, as well as the environmental factors of clouds, darkness, road surface conditions, traffic volume, and road classification. The vehicle is positioned in front of the pedestrian, close in proximity. The pedestrian is clearly visible within the vehicle's field of view. In response to the situation, the vehicle is engaging in emergency braking to avoid any potential collision with the pedestrian. The vehicle's speed is currently at 0 km/h. The environment condition surrounding the event includes a male pedestrian in his 20s with a height of 170 cm. He is wearing a black jacket on his upper body and blue slacks on his lower body. The weather is cloudy, causing the brightness to be quite dark. However, the road surface conditions are dry, and the road is level and made of asphalt. The traffic volume is usual, and the event is taking place on a residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              158.0,
+              47.8,
+              4.2,
+              14.2
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              131.4,
+              48.8,
+              31.7,
+              12.8
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230707_29_CN26_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_3",
+        "t_start": 7.052,
+        "t_end": 11.082,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_3 during phase 4 (7.05s-11.08s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=collision, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230707_18_CY23_T1_phase_4",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230707_18_CY23_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 5.771,
+        "t_end": 10.395,
+        "incident_type": "near_miss",
+        "observation": "The pedestrian is a male in his 30s, standing at approximately 170 cm tall. He is wearing a white jacket and blue slacks, with a white hat on his head. The weather is cloudy and the brightness of the surroundings is bright. The road surface is dry and level, made of asphalt. The traffic volume is light on this residential road, which has two-way traffic. The pedestrian is directly in front of a vehicle, with their body orientation in the opposite direction of the vehicle. Their line of sight is focused on the vehicle, and they are closely watching it. They have noticed the presence of the vehicle. The pedestrian's general action at this moment is standing still. The vehicle is situated in front of the pedestrian, at a close distance. The pedestrian is visible within the vehicle\u2019s field of view. The vehicle takes emergency braking action, leading to a speed of 0 km/h. Moving on to the environment condition, the pedestrian is a male in his 30s, with a height of 170 cm. He is wearing a white hat, white jacket, and blue slacks. The weather is cloudy with bright brightness, and the road surface is dry and flat asphalt. The traffic volume on the residential road is light, and it consists of two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              219.3,
+              46.2,
+              7.5,
+              25.7
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              148.9,
+              53.0,
+              62.8,
+              23.6
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230707_18_CY23_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 5.771,
+        "t_end": 10.395,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was slowly moving in front of the vehicle, with his direction of travel being perpendicular to it. The pedestrian was dressed in a black T-shirt and slacks, and he had a height of approximately 170 cm. The weather was clear, but the brightness was dim. The road surface conditions were dry, and the road was level with asphalt as the surface type. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, but the brightness is dim. The road surface conditions are dry, and the road is level with asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              55.0,
+              52.8,
+              5.0,
+              15.0
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              148.0,
+              54.0,
+              57.0,
+              21.0
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=near_miss, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230707_18_CY23_T1_phase_0",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230707_18_CY23_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 1.403,
+        "incident_type": "no_incident",
+        "observation": "The pedestrian, a male in his 30s with a height of 170 cm, was unaware of the vehicle approaching him. He was positioned diagonally to the left in front of the vehicle, standing still on the road surface. His orientation was in the opposite direction of the vehicle, indicating his lack of attention. The pedestrian was wearing a white jacket and blue slacks, with a white hat. The weather was cloudy, but the brightness was bright and the road surface conditions were dry. The residential road had two-way traffic with light volume. The vehicle is positioned diagonally to the left in front of the pedestrian, and the relative distance between them is far. The pedestrian is not visible in the vehicle's field of view. The vehicle is going straight ahead at a speed of 5 km/h. The driver is advised to be cautious as they may not have a clear view of the pedestrian due to the vehicle's position and distance. On the other hand, the environment conditions suggest that the pedestrian is a male in his 30s, approximately 170 cm tall. He is wearing a white hat, white jacket, and blue slacks. The weather is cloudy but bright, with dry road surface conditions. The road is level, with light traffic on a two-way residential road. Overall, this scenario requires cautious driving due to the unawareness of the pedestrian.",
+        "stance": "contradicts",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              109.4,
+              65.1,
+              9.6,
+              34.3
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230707_18_CY23_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 1.403,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 0 (0.00s-1.40s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230728_27_CN34_T1_phase_0",
+      "camera_id": "192.168.0.17_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230728_27_CN34_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_1",
+        "t_start": 0.0,
+        "t_end": 3.399,
+        "incident_type": "no_incident",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.17_1 during pre_recognition (0.00s-3.40s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230728_27_CN34_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.17_1",
+        "t_start": 0.0,
+        "t_end": 3.399,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.17_1 during phase 0 (0.00s-3.39s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230929_54_SN38_T1_phase_4",
+      "camera_id": "192.168.0.13_4",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230929_54_SN38_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_4",
+        "t_start": 7.884,
+        "t_end": 12.42,
+        "incident_type": "collision",
+        "observation": "The pedestrian, a male in his 20s with a height of 170 cm, was dressed in a black T-shirt and black slacks. It was a cloudy and dim day, with a dry and steep uphill asphalt road ahead. The residential road had two-way traffic and a light volume. As the pedestrian walked, he noticed an obstacle diagonally to the right in front of him, measuring 1 meter in height and 0.5 meters in width. Unaware of the approaching vehicle, the pedestrian's line of sight was focused in front, following the direction of his travel. He was directly in front of the vehicle, standing perpendicular to it on the right side. The vehicle and the pedestrian were at a close relative distance from each other. However, due to the pedestrian's actions and the obstacle's presence, a collision occurred. The vehicle was positioned on the right side of the pedestrian and was in close proximity to them. The pedestrian was visible within the vehicle's field of view. Unfortunately, the vehicle collided with the pedestrian while stationary at a speed of 0 km/h.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              191.1,
+              15.6,
+              6.1,
+              20.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              142.8,
+              23.3,
+              49.9,
+              18.9
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_54_SN38_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_4",
+        "t_start": 7.884,
+        "t_end": 12.42,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road intersection. His body was oriented perpendicular to the vehicle and to the right. He closely watched the vehicle, noticing its presence. The pedestrian's line of sight was focused in front, in the direction of travel. He appeared to be closely watching his surroundings. The pedestrian was dressed in a black T-shirt and slacks, with a height of approximately 170 cm. The weather was clear, with bright lighting conditions. The road surface was dry and level, made of asphalt. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, with bright brightness. The road surface conditions are dry and level, with asphalt as the road surface type. The traffic volume is light on this residential road, which has two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              163.8,
+              23.3,
+              5.3,
+              14.7
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              142.8,
+              24.3,
+              57.4,
+              23.1
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=collision, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20231006_22_SN14_T1_phase_4",
+      "camera_id": "192.168.0.13_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20231006_22_SN14_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_1",
+        "t_start": 7.893,
+        "t_end": 10.59,
+        "incident_type": "near_miss",
+        "observation": "The pedestrian, a male in his 30s, stood perpendicular to the vehicle and to the left. He was positioned directly in front of the vehicle, at a close relative distance. His line of sight was focused on the vehicle itself. Closely watching, he was aware of the vehicle and noticed its presence. The pedestrian's speed was slow as he moved in front of the vehicle. In terms of their environment, the weather was clear with dim brightness. The road surface conditions were dry and level, with asphalt as the road surface type. The traffic volume was light on this residential road with two-way traffic. The road form was an intersection with a signal. The vehicle is situated on the left side of a pedestrian and is in close proximity to them. The pedestrian is visible in the vehicle's field of view. The vehicle took evasive action by applying emergency braking, resulting in its speed being reduced to 0 km/h. The environment conditions include a male pedestrian in his 30s, with a height of 170 cm. He is wearing a black Longsleeve shirt and black slacks. The weather is clear with dim brightness, and the road surface is dry. The road is a residential road with two-way traffic and has an intersection with a signal.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              14.5,
+              56.2,
+              12.4,
+              34.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              19.4,
+              56.2,
+              67.2,
+              31.0
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20231006_22_SN14_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_1",
+        "t_start": 7.893,
+        "t_end": 10.59,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was positioned directly in front of the vehicle at a close distance. The pedestrian's visual status suggested that he was closely watching the vehicle. The environment conditions were bright with dry road surface conditions. The road was level and made of asphalt. There were two-way traffic lanes on the road. The vehicle is positioned behind and to the right of the pedestrian. It is relatively close to the pedestrian and has a clear field of view of the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear and the brightness is bright. The road surface conditions are dry and the road is level. The road is classified as a residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              132.8,
+              53.6,
+              10.3,
+              28.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              18.7,
+              52.8,
+              59.3,
+              28.3
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=near_miss, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230929_54_SN38_T1_phase_0",
+      "camera_id": "192.168.0.13_4",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230929_54_SN38_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_4",
+        "t_start": 0.0,
+        "t_end": 1.008,
+        "incident_type": "no_incident",
+        "observation": "The pedestrian is a male in his 20s, with a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is cloudy and the brightness is dim. The road surface is dry, but is inclined steeply uphill. The road is a residential road with two-way traffic and a light traffic volume. The pedestrian is standing diagonally to the left in front of the vehicle, at a far relative distance. His body is positioned perpendicular to the vehicle and to the right. His line of sight is in front, in the direction of travel. He is closely watching, but unaware of the vehicle's presence. The pedestrian is not moving and there is an obstacle diagonally to the right in front of him. The obstacle is 1 meter tall and 0.5 meters wide. This is the description of the event for the pedestrian. The vehicle is positioned diagonally to the right in front of the pedestrian. It is far away from the pedestrian and the pedestrian is visible within the vehicle's field of view. The vehicle is about to start moving but its speed is currently 0 km/h. The environment conditions surrounding the vehicle and the pedestrian are as follows: The pedestrian is a male in his 20s with a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is cloudy and the brightness is dim. The road surface is dry and inclined, with a steep uphill. The road is made of asphalt and there is light traffic on a residential road with two-way traffic. There is an obstacle diagonally to the right in front of the victim, with a height of 1 m and a width of 0.5 m.",
+        "stance": "contradicts",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              200.0,
+              8.9,
+              5.6,
+              16.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              12.1,
+              49.5,
+              27.1,
+              14.9
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_54_SN38_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.13_4",
+        "t_start": 0.0,
+        "t_end": 1.008,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.13_4 during phase 0 (0.00s-1.01s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230922_14_CN7_T1_phase_0",
+      "camera_id": "192.168.0.12_3",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230922_14_CN7_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_3",
+        "t_start": 0.0,
+        "t_end": 1.514,
+        "incident_type": "no_incident",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_3 during pre_recognition (0.00s-1.51s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230922_14_CN7_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_3",
+        "t_start": 0.0,
+        "t_end": 1.514,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.12_3 during phase 0 (0.00s-1.51s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20231006_27_SN19_T2_phase_4",
+      "camera_id": "192.168.0.12_2",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20231006_27_SN19_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 8.89,
+        "t_end": 11.356,
+        "incident_type": "collision",
+        "observation": "The pedestrian, a male in his 30s, stands perpendicular to the vehicle and to the right, directly in front of it. His position relative to the vehicle is close. With his line of sight focused on the vehicle, he closely watches it. Slowly, he moves in front of the vehicle, fully aware of its presence. Unfortunately, a collision occurs. The pedestrian's visual status, gender, and clothing details - a black T-shirt and black slacks - are the only identified aspects. The environment conditions reveal a clear sky with dim brightness, dry road surface, and a light traffic volume. The incident takes place on a residential road that accommodates two-way traffic. There is an obstacle present on the right side of the victim, measuring 2 meters in height and 3 meters in width. The vehicle is positioned on the right side of the pedestrian and is at a close distance from them. The vehicle's field of view allows it to see the pedestrian. Unfortunately, the vehicle collided with the pedestrian while traveling at a speed of 0 km/h. The environment conditions indicate that the pedestrian is a male in his 30s, approximately 170 cm tall, wearing a black T-shirt and black slacks. The weather is clear but the brightness is dim. The road surface is dry and level, made of asphalt. The traffic volume is light on this two-way residential road. Additionally, there is an obstacle on the right side of the victim, measuring 2 meters in height and 3 meters in width.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              149.6,
+              48.5,
+              8.9,
+              27.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              121.1,
+              50.4,
+              42.0,
+              22.9
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20231006_27_SN19_T2_phase_4",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.12_2",
+        "t_start": 8.89,
+        "t_end": 11.356,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian, a male in his 30s, stood diagonally to the left in front of the vehicle on a residential road. His body was oriented in the opposite direction to the vehicle, and he closely watched it. The pedestrian's line of sight was focused on the vehicle, indicating that he was aware of its presence. He was slowly moving in front of the vehicle, with his direction of travel being perpendicular to it. The pedestrian was dressed in a black T-shirt and slacks, and he had a height of approximately 170 cm. The weather was clear, but the brightness was dim. The road surface conditions were dry, and the road was level with asphalt as the surface type. The traffic volume was light on this two-way traffic road. The vehicle is positioned behind and to the right of the pedestrian. It is close to the pedestrian and has a clear view of them. The vehicle is going straight ahead at a speed of 20 km/h. The environment condition reveals that the pedestrian is a male in his 30s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is clear, but the brightness is dim. The road surface conditions are dry, and the road is level with asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              151.8,
+              41.9,
+              5.3,
+              14.3
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              121.7,
+              50.1,
+              43.2,
+              19.1
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "incident_type_mismatch(gt=collision, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230707_18_CY23_T1_phase_4",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230707_18_CY23_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 5.771,
+        "t_end": 10.395,
+        "incident_type": "near_miss",
+        "observation": "The pedestrian is a male in his 30s, standing at approximately 170 cm tall. He is wearing a white jacket and blue slacks, with a white hat on his head. The weather is cloudy and the brightness of the surroundings is bright. The road surface is dry and level, made of asphalt. The traffic volume is light on this residential road, which has two-way traffic. The pedestrian is directly in front of a vehicle, with their body orientation in the opposite direction of the vehicle. Their line of sight is focused on the vehicle, and they are closely watching it. They have noticed the presence of the vehicle. The pedestrian's general action at this moment is standing still. The vehicle is situated in front of the pedestrian, at a close distance. The pedestrian is visible within the vehicle\u2019s field of view. The vehicle takes emergency braking action, leading to a speed of 0 km/h. Moving on to the environment condition, the pedestrian is a male in his 30s, with a height of 170 cm. He is wearing a white hat, white jacket, and blue slacks. The weather is cloudy with bright brightness, and the road surface is dry and flat asphalt. The traffic volume on the residential road is light, and it consists of two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              0.0,
+              52.0,
+              11.4,
+              199.7
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230707_18_CY23_T1_phase_4",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 5.771,
+        "t_end": 10.395,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 4 (5.77s-10.40s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=near_miss, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230929_52_SN22_T1_phase_3",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230929_52_SN22_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 2.809,
+        "t_end": 7.307,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "The pedestrian is a male in his 20s, standing at a height of 170 cm. He is wearing a black T-shirt and black slacks. It is a cloudy day with dim lighting. The road is dry and level, made of asphalt. The traffic volume is light on this two-way residential road. The pedestrian is positioned diagonally to the right and in front of the vehicle. His body is perpendicular to the vehicle and facing to the right. Despite being unaware of the vehicle's presence, he is closely watching the road ahead in the direction of travel. The pedestrian is going straight ahead, slightly faster than the vehicle. The vehicle is positioned diagonally to the right in front of the pedestrian, a fair distance away. The pedestrian is visible within the vehicle's field of view. The vehicle is moving straight ahead at a speed of 20 km/h. The environment conditions around the vehicle include a male pedestrian in his 20s, standing at a height of 170 cm. He is wearing a black T-shirt on the upper body and black slacks on the lower body. The weather is cloudy, and the brightness is dim. The road surface is dry, level, and made of asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "supports",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              66.7,
+              60.2,
+              17.5,
+              52.5
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_52_SN22_T1_phase_3",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 2.809,
+        "t_end": 7.307,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 3 (2.81s-7.31s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible"
+    },
+    {
+      "run": "v2_ep1",
+      "incident_id": "20230929_65_SN4_T1_phase_0",
+      "camera_id": "192.168.0.14_1",
+      "view": "overhead_view",
+      "ground_truth": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.14_1",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "no_incident",
+        "observation": "The pedestrian, a male in his 20s, stood still on a cloudy day, unaware of the vehicle approaching diagonally to the right, in front of him. His body was oriented perpendicular to the vehicle, and he closely watched the surroundings. With his line of sight focused in front, in the direction of travel, he seemed to be engrossed in something. Wearing a black T-shirt and black slacks, he stood near the vehicle, on a dry asphalt road with a light traffic volume. Darkness prevailing due to the cloudy weather kept the brightness low. Despite the unawareness of the approaching vehicle, the pedestrian's actions remained unchanged as he continued to stand still. The vehicle is positioned behind and to the right of the pedestrian. It is near to the pedestrian and its field of view does not allow it to see the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. The environment conditions indicate that the pedestrian is a male in his 20s with a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is cloudy and the brightness is dark. The road surface is dry and level, made of asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "contradicts",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              192.5,
+              31.3,
+              3.3,
+              14.0
+            ]
+          },
+          {
+            "track_id": -1,
+            "class": "vehicle",
+            "bbox": [
+              88.9,
+              36.6,
+              38.5,
+              12.8
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "overhead_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "192.168.0.14_1",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera 192.168.0.14_1 during phase 0 (0.00s-1.00s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    },
+    {
+      "run": "v2_ep2",
+      "incident_id": "20230929_65_SN4_T1_phase_0",
+      "camera_id": "vehicle_view",
+      "view": "vehicle_view",
+      "ground_truth": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "no_incident",
+        "observation": "The pedestrian, a male in his 20s, stood still on a cloudy day, unaware of the vehicle approaching diagonally to the right, in front of him. His body was oriented perpendicular to the vehicle, and he closely watched the surroundings. With his line of sight focused in front, in the direction of travel, he seemed to be engrossed in something. Wearing a black T-shirt and black slacks, he stood near the vehicle, on a dry asphalt road with a light traffic volume. Darkness prevailing due to the cloudy weather kept the brightness low. Despite the unawareness of the approaching vehicle, the pedestrian's actions remained unchanged as he continued to stand still. The vehicle is positioned behind and to the right of the pedestrian. It is near to the pedestrian and its field of view does not allow it to see the pedestrian. The vehicle is going straight ahead at a speed of 20 km/h. The environment conditions indicate that the pedestrian is a male in his 20s with a height of 170 cm. He is wearing a black T-shirt and black slacks. The weather is cloudy and the brightness is dark. The road surface is dry and level, made of asphalt. The traffic volume is light on this residential road with two-way traffic.",
+        "stance": "contradicts",
+        "objects": [
+          {
+            "track_id": -1,
+            "class": "pedestrian",
+            "bbox": [
+              291.9,
+              56.2,
+              17.3,
+              72.8
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.1
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct",
+        "view": "vehicle_view"
+      },
+      "prediction": {
+        "incident_id": "20230929_65_SN4_T1_phase_0",
+        "dataset": "synwts",
+        "camera_id": "vehicle_view",
+        "t_start": 0.0,
+        "t_end": 0.999,
+        "incident_type": "pedestrian_vehicle_conflict",
+        "observation": "Neither the pedestrian nor the vehicle is visible in camera vehicle_view during phase 0 (0.00s-0.99s).",
+        "stance": "not_visible",
+        "objects": [],
+        "confidence": 0.25,
+        "quality": {
+          "blur": 0.05,
+          "occlusion": 0.85
+        },
+        "sensor_status": "ok",
+        "model": "qwen2.5-vl-3b-instruct"
+      },
+      "failure_reason": "false_abstention_not_visible; incident_type_mismatch(gt=no_incident, pred=pedestrian_vehicle_conflict)"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "runs": [
+    {
+      "label": "v2_ep1",
+      "file": "/content/drive/MyDrive/evi_vla_eval/v2_balanced_smoke/v2_ep1_ckpt205.jsonl",
+      "mode": "json",
+      "num_clips": 25,
+      "matched_gt": 25,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 1.0,
+      "caption_metrics": {
+        "bleu4": 0.0892,
+        "meteor": 0.3959,
+        "rouge_l": 0.4285,
+        "cider": 1.5633
+      },
+      "stance_metrics": {
+        "acc": 0.6,
+        "macro_p": 0.4815,
+        "macro_r": 0.5278,
+        "macro_f1": 0.4507,
+        "weighted_f1": 0.5506
+      },
+      "incident_type_metrics": {
+        "acc": 0.32,
+        "macro_p": 0.08,
+        "macro_r": 0.25,
+        "macro_f1": 0.1212,
+        "weighted_f1": 0.1552
+      },
+      "objects_metrics": {
+        "precision": 0.9286,
+        "recall": 0.4333,
+        "f1": 0.5909
+      },
+      "latency_sec": {
+        "avg": 33.763,
+        "min": 20.439,
+        "max": 64.699
+      },
+      "max_peak_vram_gb": 2.591
+    },
+    {
+      "label": "v2_ep2",
+      "file": "/content/drive/MyDrive/evi_vla_eval/v2_balanced_smoke/v2_ep2_final.jsonl",
+      "mode": "json",
+      "num_clips": 25,
+      "matched_gt": 25,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 1.0,
+      "caption_metrics": {
+        "bleu4": 0.0008,
+        "meteor": 0.2591,
+        "rouge_l": 0.293,
+        "cider": 1.2543
+      },
+      "stance_metrics": {
+        "acc": 0.36,
+        "macro_p": 0.4444,
+        "macro_r": 0.3611,
+        "macro_f1": 0.2179,
+        "weighted_f1": 0.2338
+      },
+      "incident_type_metrics": {
+        "acc": 0.32,
+        "macro_p": 0.08,
+        "macro_r": 0.25,
+        "macro_f1": 0.1212,
+        "weighted_f1": 0.1552
+      },
+      "objects_metrics": {
+        "precision": 0.8235,
+        "recall": 0.4667,
+        "f1": 0.5957
+      },
+      "latency_sec": {
+        "avg": 26.742,
+        "min": 20.594,
+        "max": 58.638
+      },
+      "max_peak_vram_gb": 2.591
+    }
+  ]
+}
