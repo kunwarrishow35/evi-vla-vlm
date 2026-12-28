@@ -1,0 +1,63 @@
+{
+  "datasets": {
+    "train": {
+      "num_clips": 2140,
+      "num_scenarios": 97,
+      "joint_counts": {
+        "contradicts|no_incident": 387,
+        "not_visible|no_incident": 41,
+        "not_visible|pedestrian_vehicle_conflict": 156,
+        "supports|collision": 355,
+        "supports|near_miss": 40,
+        "supports|pedestrian_vehicle_conflict": 1161
+      }
+    },
+    "train_v2": {
+      "num_clips": 1639,
+      "num_scenarios": 97,
+      "joint_counts": {
+        "contradicts|no_incident": 387,
+        "not_visible|no_incident": 123,
+        "not_visible|pedestrian_vehicle_conflict": 294,
+        "supports|collision": 355,
+        "supports|near_miss": 120,
+        "supports|pedestrian_vehicle_conflict": 360
+      }
+    },
+    "val": {
+      "num_clips": 1050,
+      "num_scenarios": 48,
+      "joint_counts": {
+        "contradicts|no_incident": 192,
+        "not_visible|no_incident": 18,
+        "not_visible|pedestrian_vehicle_conflict": 94,
+        "supports|collision": 183,
+        "supports|near_miss": 8,
+        "supports|pedestrian_vehicle_conflict": 555
+      }
+    },
+    "smoke_25": {
+      "num_clips": 25,
+      "num_scenarios": 7,
+      "joint_counts": {
+        "contradicts|no_incident": 5,
+        "not_visible|no_incident": 3,
+        "not_visible|pedestrian_vehicle_conflict": 3,
+        "supports|collision": 5,
+        "supports|near_miss": 4,
+        "supports|pedestrian_vehicle_conflict": 5
+      }
+    }
+  },
+  "leakage": {
+    "train_val_overlap": 0,
+    "train_smoke25_overlap": 0
+  },
+  "token_budget": {
+    "avg_total_tokens": 388.06,
+    "stance_pct": 0.45,
+    "incident_type_pct": 0.94,
+    "objects_pct": 13.9,
+    "observation_pct": 57.8
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "runs": [
+    {
+      "label": "v2_ep1_raw",
+      "file": "C:/Users/kunwa/Desktop/EVI-VLA/experiments/v2/results/v2_ep1_ckpt205.jsonl",
+      "mode": "json",
+      "num_clips": 25,
+      "matched_gt": 25,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 1.0,
+      "caption_metrics": {
+        "bleu4": 0.0892,
+        "meteor": "N/A (missing nltk wordnet corpus)",
+        "rouge_l": 0.4285,
+        "cider": 1.5633
+      },
+      "stance_metrics": {
+        "acc": 0.6,
+        "macro_p": 0.4815,
+        "macro_r": 0.5278,
+        "macro_f1": 0.4507,
+        "weighted_f1": 0.5506
+      },
+      "incident_type_metrics": {
+        "acc": 0.32,
+        "macro_p": 0.08,
+        "macro_r": 0.25,
+        "macro_f1": 0.1212,
+        "weighted_f1": 0.1552
+      },
+      "objects_metrics": {
+        "precision": 0.9286,
+        "recall": 0.4333,
+        "f1": 0.5909
+      },
+      "latency_sec": {
+        "avg": 33.763,
+        "min": 20.439,
+        "max": 64.699
+      },
+      "max_peak_vram_gb": 2.591
+    },
+    {
+      "label": "v2_ep1_refined",
+      "file": "C:/Users/kunwa/Desktop/EVI-VLA/experiments/v3/results/v2_ep1_refined_offline.json",
+      "mode": "json",
+      "num_clips": 25,
+      "matched_gt": 25,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 1.0,
+      "caption_metrics": {
+        "bleu4": 0.0892,
+        "meteor": "N/A (missing nltk wordnet corpus)",
+        "rouge_l": 0.4285,
+        "cider": 1.5633
+      },
+      "stance_metrics": {
+        "acc": 0.6,
+        "macro_p": 0.4815,
+        "macro_r": 0.5278,
+        "macro_f1": 0.4507,
+        "weighted_f1": 0.5506
+      },
+      "incident_type_metrics": {
+        "acc": 0.72,
+        "macro_p": 0.4818,
+        "macro_r": 0.5625,
+        "macro_f1": 0.5161,
+        "weighted_f1": 0.665
+      },
+      "objects_metrics": {
+        "precision": 0.9286,
+        "recall": 0.4333,
+        "f1": 0.5909
+      },
+      "latency_sec": {
+        "avg": 33.763,
+        "min": 20.439,
+        "max": 64.699
+      },
+      "max_peak_vram_gb": 2.591
+    }
+  ]
+}
