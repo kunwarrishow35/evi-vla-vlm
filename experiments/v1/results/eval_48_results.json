@@ -1,0 +1,188 @@
+{
+  "runs": [
+    {
+      "label": "zeroshot_ft",
+      "file": "outputs/eval_48/zeroshot_free_text.json",
+      "mode": "free_text",
+      "num_clips": 48,
+      "matched_gt": 48,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": "N/A",
+      "caption_metrics": {
+        "bleu4": 0.0157,
+        "meteor": "N/A (missing nltk wordnet corpus)",
+        "rouge_l": 0.1712,
+        "cider": 0.0001
+      },
+      "stance_metrics": "N/A",
+      "incident_type_metrics": "N/A",
+      "objects_metrics": "N/A",
+      "latency_sec": {
+        "avg": 19.113,
+        "min": 7.656,
+        "max": 29.526
+      },
+      "max_peak_vram_gb": 2.383
+    },
+    {
+      "label": "zeroshot_json",
+      "file": "outputs/eval_48/zeroshot_json.json",
+      "mode": "json",
+      "num_clips": 48,
+      "matched_gt": 48,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 1.0,
+      "caption_metrics": {
+        "bleu4": 0.0,
+        "meteor": "N/A (missing nltk wordnet corpus)",
+        "rouge_l": 0.0675,
+        "cider": 0.0
+      },
+      "stance_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "incident_type_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "objects_metrics": {
+        "precision": 0.4944,
+        "recall": 0.6567,
+        "f1": 0.5641
+      },
+      "latency_sec": {
+        "avg": 18.512,
+        "min": 10.61,
+        "max": 52.276
+      },
+      "max_peak_vram_gb": 2.413
+    },
+    {
+      "label": "ep1",
+      "file": "outputs/eval_48/ep1_ckpt267_json.json",
+      "mode": "json",
+      "num_clips": 48,
+      "matched_gt": 48,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 1.0,
+      "caption_metrics": {
+        "bleu4": 0.2934,
+        "meteor": "N/A (missing nltk wordnet corpus)",
+        "rouge_l": 0.4417,
+        "cider": 0.0803
+      },
+      "stance_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "incident_type_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "objects_metrics": {
+        "precision": 0.6947,
+        "recall": 0.9851,
+        "f1": 0.8148
+      },
+      "latency_sec": {
+        "avg": 60.464,
+        "min": 56.012,
+        "max": 66.508
+      },
+      "max_peak_vram_gb": 2.592
+    },
+    {
+      "label": "ep2",
+      "file": "outputs/eval_48/ep2_ckpt534_json.json",
+      "mode": "json",
+      "num_clips": 48,
+      "matched_gt": 48,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 0.9375,
+      "caption_metrics": {
+        "bleu4": 0.2704,
+        "meteor": "N/A (missing nltk wordnet corpus)",
+        "rouge_l": 0.4292,
+        "cider": 0.0583
+      },
+      "stance_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "incident_type_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "objects_metrics": {
+        "precision": 0.7531,
+        "recall": 0.9683,
+        "f1": 0.8472
+      },
+      "latency_sec": {
+        "avg": 87.382,
+        "min": 58.305,
+        "max": 139.417
+      },
+      "max_peak_vram_gb": 2.6
+    },
+    {
+      "label": "ep3",
+      "file": "outputs/eval_48/ep3_final_json.json",
+      "mode": "json",
+      "num_clips": 48,
+      "matched_gt": 48,
+      "vqa_accuracy": "N/A \u2014 no separate VQA QA field in val.jsonl",
+      "json_validity_rate": 0.9167,
+      "caption_metrics": {
+        "bleu4": 0.2721,
+        "meteor": "N/A (missing nltk wordnet corpus)",
+        "rouge_l": 0.4302,
+        "cider": 0.0731
+      },
+      "stance_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "incident_type_metrics": {
+        "acc": 0.0,
+        "macro_p": 0.0,
+        "macro_r": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "objects_metrics": {
+        "precision": 0.7349,
+        "recall": 1.0,
+        "f1": 0.8472
+      },
+      "latency_sec": {
+        "avg": 55.534,
+        "min": 35.949,
+        "max": 98.704
+      },
+      "max_peak_vram_gb": 2.624
+    }
+  ]
+}
