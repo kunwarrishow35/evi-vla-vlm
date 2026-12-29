@@ -5,8 +5,11 @@ from __future__ import annotations
 import argparse
 import copy
 import gc
+import inspect
 import json
+import os
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -45,6 +48,66 @@ PASS2_SYSTEM_PROMPT = (
 )
 
 
+def _get_cache_kwarg_name(model: Any) -> str:
+    """Return 'cache' on transformers 5.x (if supported), else 'past_key_values'."""
+    target = model
+    if hasattr(model, "base_model") and hasattr(model.base_model, "model"):
+        target = model.base_model.model
+    params = inspect.signature(target.forward).parameters
+    return "cache" if "cache" in params else "past_key_values"
+
+
+def _get_rope_deltas(model: Any) -> torch.Tensor | None:
+    """Read cached M-RoPE rope_deltas through PeftModel wrappers if present."""
+    for candidate in (
+        model,
+        getattr(model, "model", None),
+        getattr(getattr(model, "base_model", None), "model", None),
+        getattr(getattr(getattr(model, "base_model", None), "model", None), "model", None),
+    ):
+        if candidate is not None and hasattr(candidate, "rope_deltas"):
+            rd = getattr(candidate, "rope_deltas")
+            if rd is not None:
+                return rd
+    return None
+
+
+def _extract_cache(outputs: Any) -> Any:
+    """Extract cache object across transformers 4.x (`past_key_values`) and 5.x (`cache`)."""
+    c = getattr(outputs, "cache", None)
+    if c is None:
+        c = getattr(outputs, "past_key_values", None)
+    return c
+
+
+def _restore_cache_length(cache: Any, target_len: int) -> None:
+    """Truncate DynamicCache back to `target_len` across transformers 4.x and 5.x."""
+    if not hasattr(cache, "crop") or not hasattr(cache, "get_seq_length"):
+        return
+    cur_len = int(cache.get_seq_length())
+    if cur_len > target_len:
+        try:
+            cache.crop(-(cur_len - target_len))
+        except (TypeError, ValueError):
+            cache.crop(target_len)
+
+
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    """Write JSON atomically via temp file + os.replace to prevent truncated outputs."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as tmp_f:
+            json.dump(payload, tmp_f, indent=2)
+            tmp_f.flush()
+            os.fsync(tmp_f.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
 def score_candidate_continuations(
     model: Any,
     tokenizer: Any,
@@ -53,27 +116,78 @@ def score_candidate_continuations(
     prefix_seq_len: int,
     candidates: list[str],
     device: Any,
+    rope_deltas: torch.Tensor | None = None,
+    prefix_inputs: dict[str, torch.Tensor] | None = None,
 ) -> dict[str, float]:
-    """Score normalized probabilities for candidate strings using cached prefix KV states."""
+    """Score normalized probabilities for candidate strings using prefix KV cache safely.
+
+    Uses explicit 3D M-RoPE `position_ids` (shape 3 x 1 x q_len, incorporating `rope_deltas`)
+    and `cache_position` to prevent transformers 5.x `compute_3d_position_ids` broadcast errors.
+    """
+    cache_kwarg = _get_cache_kwarg_name(model)
+    can_crop = hasattr(prefix_kv, "crop")
     log_probs: list[float] = []
+
     for cand in candidates:
         cand_ids = tokenizer.encode(cand, add_special_tokens=False)
         if not cand_ids:
             log_probs.append(-1e9)
             continue
-        # Score first token from prefix_logits[-1], then remaining tokens incrementally
+
+        # First token is scored directly from prefix_logits[-1]
         lp = float(F.log_softmax(prefix_logits[0, -1, :].float(), dim=-1)[cand_ids[0]].item())
         if len(cand_ids) > 1:
-            kv = copy.deepcopy(prefix_kv)
-            cur_pos = prefix_seq_len
-            for idx in range(len(cand_ids) - 1):
-                tok_t = torch.tensor([[cand_ids[idx]]], device=device, dtype=torch.long)
-                attn = torch.ones((1, cur_pos + 1), device=device, dtype=torch.long)
+            cand_in = torch.tensor([cand_ids[:-1]], device=device, dtype=torch.long)
+            q_len = int(cand_in.shape[1])
+            attn = torch.ones((1, prefix_seq_len + q_len), device=device, dtype=torch.long)
+            cache_pos = torch.arange(prefix_seq_len, prefix_seq_len + q_len, device=device, dtype=torch.long)
+            pos_1d = torch.arange(prefix_seq_len, prefix_seq_len + q_len, device=device, dtype=torch.long)
+            pos_3d = pos_1d.view(1, 1, -1).expand(3, 1, -1)
+            if rope_deltas is not None:
+                pos_3d = pos_3d + rope_deltas.to(device=device, dtype=pos_3d.dtype).view(1, 1, 1)
+
+            kv = prefix_kv if can_crop else copy.deepcopy(prefix_kv)
+            fwd_kwargs: dict[str, Any] = {
+                "input_ids": cand_in,
+                "attention_mask": attn,
+                "position_ids": pos_3d,
+                "cache_position": cache_pos,
+                "use_cache": True,
+                cache_kwarg: kv,
+            }
+            try:
                 with torch.inference_mode():
-                    out = model(input_ids=tok_t, attention_mask=attn, past_key_values=kv, use_cache=True)
-                kv = out.past_key_values
-                cur_pos += 1
-                lp += float(F.log_softmax(out.logits[0, -1, :].float(), dim=-1)[cand_ids[idx + 1]].item())
+                    out = model(**fwd_kwargs)
+                for i in range(q_len):
+                    lp += float(F.log_softmax(out.logits[0, i, :].float(), dim=-1)[cand_ids[i + 1]].item())
+                if can_crop:
+                    _restore_cache_length(prefix_kv, prefix_seq_len)
+            except Exception as exc:
+                if can_crop:
+                    try:
+                        _restore_cache_length(prefix_kv, prefix_seq_len)
+                    except Exception:
+                        pass
+                if prefix_inputs is None:
+                    raise
+                print(
+                    f"[WARN] Cached continuation scoring failed for {cand!r} ({exc}); "
+                    "falling back to uncached full-sequence scoring.",
+                    flush=True,
+                )
+                full_ids = torch.cat([prefix_inputs["input_ids"], torch.tensor([cand_ids], device=device, dtype=torch.long)], dim=1)
+                full_attn = torch.ones_like(full_ids)
+                full_kwargs = {k: v for k, v in prefix_inputs.items() if k not in {"input_ids", "attention_mask"}}
+                full_kwargs["input_ids"] = full_ids
+                full_kwargs["attention_mask"] = full_attn
+                full_kwargs["use_cache"] = False
+                with torch.inference_mode():
+                    out_full = model(**full_kwargs)
+                lp = 0.0
+                for i, tok_id in enumerate(cand_ids):
+                    logits_pos = out_full.logits[0, prefix_seq_len - 1 + i, :]
+                    lp += float(F.log_softmax(logits_pos.float(), dim=-1)[tok_id].item())
+
         log_probs.append(lp / max(1, len(cand_ids)))
 
     probs_t = F.softmax(torch.tensor(log_probs, dtype=torch.float32), dim=0)
@@ -100,7 +214,7 @@ class DecoupledV3Runner:
         )
         if not self.disable_tracks and ts_path.is_file():
             self.track_summaries = json.loads(ts_path.read_text(encoding="utf-8"))
-            print(f"Loaded {len(self.track_summaries)} precomputed track summaries from {ts_path}")
+            print(f"Loaded {len(self.track_summaries)} precomputed track summaries from {ts_path}", flush=True)
 
         mcfg = self.config["model"]
         model_id = mcfg["model_id"]
@@ -129,7 +243,9 @@ class DecoupledV3Runner:
         self.resize_wh = (int(mcfg.get("resize_width", 448)), int(mcfg.get("resize_height", 252)))
         self.pass2_max_tokens = int(mcfg.get("pass2_max_new_tokens", 280))
 
-    def _encode_prefix_kv(self, pil_frames: list[Any], prompt_text: str) -> tuple[Any, torch.Tensor, int]:
+    def _encode_prefix_kv(
+        self, pil_frames: list[Any], prompt_text: str
+    ) -> tuple[Any, torch.Tensor, int, torch.Tensor | None, dict[str, torch.Tensor]]:
         messages = [
             {"role": "system", "content": PASS1_SYSTEM_PROMPT},
             {
@@ -148,7 +264,9 @@ class DecoupledV3Runner:
         with torch.inference_mode():
             out = self.model(**inputs, use_cache=True)
         seq_len = int(inputs["input_ids"].shape[1])
-        return out.past_key_values, out.logits, seq_len
+        prefix_kv = _extract_cache(out)
+        rope_deltas = _get_rope_deltas(self.model)
+        return prefix_kv, out.logits, seq_len, rope_deltas, dict(inputs)
 
     def _generate_observation(
         self,
@@ -236,14 +354,32 @@ class DecoupledV3Runner:
                 f"Window: {t_start:.2f}s-{t_end:.2f}s\nTrack summary: {track_summary}\n"
                 "Classify stance and incident_type."
             )
-            prefix_kv, prefix_logits, seq_len = self._encode_prefix_kv(pil_frames, p1_prompt)
+            prefix_kv, prefix_logits, seq_len, rope_deltas, prefix_inputs = self._encode_prefix_kv(
+                pil_frames, p1_prompt
+            )
             stance_probs = score_candidate_continuations(
-                self.model, self.processor.tokenizer, prefix_kv, prefix_logits, seq_len, STANCES, self.model.device
+                self.model,
+                self.processor.tokenizer,
+                prefix_kv,
+                prefix_logits,
+                seq_len,
+                STANCES,
+                self.model.device,
+                rope_deltas=rope_deltas,
+                prefix_inputs=prefix_inputs,
             )
             type_probs = score_candidate_continuations(
-                self.model, self.processor.tokenizer, prefix_kv, prefix_logits, seq_len, INCIDENT_TYPES, self.model.device
+                self.model,
+                self.processor.tokenizer,
+                prefix_kv,
+                prefix_logits,
+                seq_len,
+                INCIDENT_TYPES,
+                self.model.device,
+                rope_deltas=rope_deltas,
+                prefix_inputs=prefix_inputs,
             )
-            del prefix_kv, prefix_logits
+            del prefix_kv, prefix_logits, prefix_inputs
 
             raw_stance = max(stance_probs, key=stance_probs.get)
             raw_type = max(type_probs, key=type_probs.get)
@@ -293,7 +429,11 @@ class DecoupledV3Runner:
                 "latency_sec": lat,
                 "peak_vram_gb": vram,
             })
-            print(f"[v3] {idx}/{len(selected)} | {incident_id} | {camera_id} | {raw_stance}/{raw_type} | {lat:.2f}s | {vram:.2f} GB")
+            print(
+                f"[v3] {idx}/{len(selected)} | {incident_id} | {camera_id} | "
+                f"{raw_stance}/{raw_type} | {lat:.2f}s | {vram:.2f} GB",
+                flush=True,
+            )
 
         if use_refiner:
             refiner = SemanticRefiner().fit_from_jsonl(
@@ -334,7 +474,6 @@ def main() -> None:
     )
 
     out_p = Path(args.output_path)
-    out_p.parent.mkdir(parents=True, exist_ok=True)
     raw_p = out_p.with_suffix(".raw.json")
 
     for p, res in ((raw_p, raw_res), (out_p, ref_res)):
@@ -350,8 +489,8 @@ def main() -> None:
             "max_peak_vram_gb": round(max((r["peak_vram_gb"] for r in res), default=0.0), 3),
             "results": res,
         }
-        p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Saved raw Pass-1 -> {raw_p} and refined -> {out_p}")
+        _atomic_write_json(p, payload)
+    print(f"Saved raw Pass-1 -> {raw_p} and refined -> {out_p}", flush=True)
 
 
 if __name__ == "__main__":
